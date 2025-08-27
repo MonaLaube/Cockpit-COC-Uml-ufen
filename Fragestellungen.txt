@@ -1,0 +1,30 @@
+Fragestellungen für die Analyse 
+
+
+1) Welcher Anteil von neu erstellen/angepassten Umläufen findet sich 1:1 in den letzten 24 Monaten wieder 
+(i.S. war schon genehmigt; Hintergrund: für welche Umläufe ist eine erneute Umlaufabstimmung vermeintlich überflüssig)
+
+2) Welche Mutationen (z.B. innerdeutsche Flüge sind beliebig austauschbar, FDZ Zeit oder Anzahl Legs bleibt <=, ....) würde diesen Anteil signifikant erhöhen
+
+3)Welche Auswirkungen haben die von der PV als Zustimmungsfiktion geforderten Bedingungen, und wo läge für die einzelnen Parameter jeweils der "Produktivitäts-Knick" 
+	->Produktivitätskicks: Wie stark würde der Größteil der Umläufe die CMS(Mantel tarifvertrag) überschreiten z.B.über welcher Flugdienstzeit liegt fast kein Umlauf 
+
+	-Mail: OC´s/Zustimmungsfiktion für den Zeitraum vom 01.01.25-31.01.25
+	-Infos aus: https://lufthansagroup-my.sharepoint.com/:b:/r/personal/mona_laube_lhsystems_com/Documents/Dokumente/PA2/Onboarding/Tag2_Ready4Trips%20MTV%20COC.pdf?csf=1&web=1&e=hC6vZI
+	-Infos aus :https://lufthansagroup-my.sharepoint.com/:b:/r/personal/mona_laube_lhsystems_com/Documents/Dokumente/PA2/Onboarding/Tag3_Ready4Trips_Training%20EASA.pdf?csf=1&web=1&e=tV6OTh
+
+4) Wie (zu welchen Zeitpunkten, in welcher Form) verändern sich Umläufe nach Erstellung im Lebenszyklus
+	-> Wann wäreden die Umläufe nochmal verändert? (vorab/während)
+	-> Wie lange besthet eine Umlaufversion? (Histogramm) 
+	-> legs innerhalb der Umläufe werden gesplittet/ getauscht/gestrichen (überkreuz Tausch von Legs mit anderen Umläufen? Wie identifiziern?)
+
+	X-Erstmal die Erstellung ex-PAC selbst zeitlich einordnen, also erstmal nur die Versionen mit modification_counter=0 filtern und dann bspw UDOR 
+	(oder nur Monat des UDOR) mit der min_timestamp vergleichen. Da sollte man schon erkennen, dass der initiale Load eines Monats immer zu recht ähnlichen Zeiten im Vor-vor-Monat (?)
+	 stattfindet.
+	-Ein weiteres Cluster an Änderungen findet dann sicher im Vormonat statt. Hier erkennt vielleicht ein paar Peaks die mit den Phasen der Crew-Requests aus MPG zusammenhängen.
+	 Ich denke hier kann man UDOR auch auf sinnvoll auf Monat „kürzen“.
+	-Interessanter wird es dann wahrscheinlich wieder kurz vor Beginn der Rotation (mintimestamp bezogen auf UDOR)
+	-Dann kommen die tatsächlichen OPS-bedingten Änderungen, welche stattfinden, wenn der Umlauf schon begonnen hat.
+	-Schließlich wäre auch interessant, wie viele Änderungen noch stattfinden, wenn der Umlauf eigentlich schon abgeschlossen ist. 
+	Dafür muss ich dir aber erst noch ein entsprechendes Feld (end_time_law) in der Auswertung ergänzen.
+
